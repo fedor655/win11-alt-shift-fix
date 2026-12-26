@@ -79,7 +79,7 @@ if (hotkey->type == 4)
     return;
 ```
 
-The mistake is in the first release of Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) and still in the version from December 2026 (10.0.26100.9949). People have described the same symptom [since April 2024](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408) and [on Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
+The mistake is in the first release of Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) and still in the version from December 2026 (10.0.26100.9949). GitHub's build machine, which runs Windows Server 2025 (10.0.26100.32234), has it too. People have described the same symptom [since April 2024](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408) and [on Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
 
 ## Why some programs suffer more than others
 
@@ -129,7 +129,7 @@ Do not delete the folder by hand: Explorer would look for the library there and 
 
 ## Limits
 
-- Checked with the two versions of `InputSwitch.dll` named above. On any other version, the installer tells you whether it recognises the code.
+- Tested in use with `InputSwitch.dll` 10.0.26100.9949. In the other two versions named above the installer recognises the code, but I have not used the fix there. On any other version, the installer tells you whether it recognises the code.
 - Ctrl+Shift goes through the same check, but I have not tested it.
 - Not tested together with other programs that change Explorer, such as ExplorerPatcher, StartAllBack or Windhawk.
 - If you press a letter while Alt and Shift are both still down, the language does not change. Windows does that on purpose.

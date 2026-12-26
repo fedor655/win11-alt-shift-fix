@@ -79,7 +79,7 @@ if (hotkey->type == 4)
     return;
 ```
 
-Ошибка есть в первом выпуске Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) и остаётся в версии от декабря 2026 года (10.0.26100.9949). На такой же сбой жалуются [с апреля 2024 года](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408), в том числе [на Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
+Ошибка есть в первом выпуске Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) и остаётся в версии от декабря 2026 года (10.0.26100.9949). Есть она и на сборочной машине GitHub с Windows Server 2025 (10.0.26100.32234). На такой же сбой жалуются [с апреля 2024 года](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408), в том числе [на Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
 
 ## Почему одни программы страдают больше других
 
@@ -129,7 +129,7 @@ Win+Пробел, окошко со списком языков и повтор�
 
 ## Ограничения
 
-- Проверено на двух версиях `InputSwitch.dll`, названных выше. На любой другой установщик сам скажет, узнаёт ли он код.
+- В работе проверено на `InputSwitch.dll` 10.0.26100.9949. В двух других названных выше версиях код распознаётся, но самим исправлением я там не пользовался. На любой другой версии установщик сам скажет, узнаёт ли он код.
 - Ctrl+Shift проходит через ту же проверку, но его я не испытывал.
 - Не проверялось вместе с другими программами, которые меняют Проводник: ExplorerPatcher, StartAllBack, Windhawk.
 - Если нажать букву, пока Alt и Shift ещё зажаты, язык не сменится. Так Windows и задумана.
