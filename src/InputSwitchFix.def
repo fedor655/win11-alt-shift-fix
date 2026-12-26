@@ -1,0 +1,6 @@
+LIBRARY InputSwitchFix
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE
+    InputSwitchFixProbe
+    InputSwitchFixState DATA

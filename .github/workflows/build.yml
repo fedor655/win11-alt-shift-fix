@@ -1,0 +1,72 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        shell: pwsh
+        run: |
+          gcc --version | Select-Object -First 1
+          ./build.ps1
+
+      - name: Is the faulty code recognised in the Windows of this machine?
+        shell: pwsh
+        run: |
+          $dll = (Get-Item C:\Windows\System32\InputSwitch.dll).VersionInfo.FileVersion
+          $p = Start-Process ./build/AltShiftFix-Setup.exe -ArgumentList '/probe', '/quiet' -PassThru
+          [void]$p.Handle
+          if (-not $p.WaitForExit(60000)) { throw 'the installer did not finish' }
+          "InputSwitch.dll $dll : exit code $($p.ExitCode) (0 = recognised, 2 = not)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY
+          if ($p.ExitCode -notin 0, 2) { throw "unexpected exit code $($p.ExitCode)" }
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem build -File | Where-Object Extension -in '.exe', '.dll' |
+            ForEach-Object { '{0}  {1}' -f (Get-FileHash $_).Hash.ToLower(), $_.Name } | Set-Content build/SHA256SUMS.txt
+          Get-Content build/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AltShiftFix
+          path: |
+            build/AltShiftFix-Setup.exe
+            build/InputSwitchFix.dll
+            build/SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: AltShiftFix
+          path: dist
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/AltShiftFix-Setup.exe
+            dist/InputSwitchFix.dll
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/AltShiftFix-Setup.exe dist/SHA256SUMS.txt --title "Alt+Shift Fix ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
