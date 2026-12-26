@@ -79,7 +79,7 @@ if (hotkey->type == 4)
     return;
 ```
 
-Ошибка есть в первом выпуске Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) и остаётся в версии от декабря 2026 года (10.0.26100.9949). Есть она и на сборочной машине GitHub с Windows Server 2025 (10.0.26100.32234). На такой же сбой жалуются [с апреля 2024 года](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408), в том числе [на Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
+Ошибка есть уже в ранней версии из Windows 11 24H2 (`InputSwitch.dll` 10.0.26100.1301) и остаётся в версии от декабря 2026 года (10.0.26100.9949). Есть она и на сборочной машине GitHub с Windows Server 2025 (10.0.26100.32234). На такой же сбой жалуются [с апреля 2024 года](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408), в том числе [на Windows 11 23H2](https://learn.microsoft.com/en-us/answers/questions/4377833/alt-shift-fails-to-change-keyboard-layout-when-bot).
 
 ## Почему одни программы страдают больше других
 

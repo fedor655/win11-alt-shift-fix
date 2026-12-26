@@ -1,6 +1,6 @@
 // InputSwitchFix: fixes one wrong check in Windows' own language switcher (InputSwitch.dll, loaded by Explorer).
 //
-// The bug (seen in InputSwitch.dll 10.0.26100.1301, the first 24H2 release, and still in 10.0.26100.9949):
+// The bug (seen in InputSwitch.dll 10.0.26100.1301, an early 24H2 version, and still in 10.0.26100.9949):
 //   when Alt+Shift is used, msctf.dll inside the active program switches the language, and the switcher in Explorer
 //   must only show its window. The code has a check for that, "if this hotkey is Alt+Shift, do not activate anything",
 //   but it runs AFTER the function that hides the window, and that function has already reset the hotkey number to 0.
