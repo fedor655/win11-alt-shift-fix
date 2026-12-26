@@ -144,7 +144,7 @@ Do not delete the folder by hand: Explorer would look for the library there and 
 - [alt-shift-fix](https://github.com/TheWeaklessOne/alt-shift-fix) turns the Windows hotkey off and switches the language with a small program of its own.
 - Win+Space takes another path through Explorer and does not have this mistake.
 
-I have not found an earlier description of the cause. If you know one, please open an issue.
+In July 2024 its5q [suspected a race](https://techcommunity.microsoft.com/discussions/windows11/windows-11-language-switch-hot-keys-dont-always-work-or-work-slowly-/4105408/replies/4192387) in which releasing both keys quickly triggers two switches. That was right. I have not found an earlier description of where the second switch comes from. If you know one, please open an issue.
 
 ## Build
 
