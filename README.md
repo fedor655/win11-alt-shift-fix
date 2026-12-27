@@ -129,7 +129,7 @@ Do not delete the folder by hand: Explorer would look for the library there and 
 
 ## Limits
 
-- Tested in use with `InputSwitch.dll` 10.0.26100.9949. In the other two versions named above the installer recognises the code, but I have not used the fix there. On any other version, the installer tells you whether it recognises the code.
+- Tested in use with `InputSwitch.dll` 10.0.26100.9949. A user also reports that a separate build of the same 21-byte correction works with 10.0.26100.8117 (Windows 11 build 26300.10251): scripted quick presses in the Claude app were rolled back 21 times out of 30 without it and 0 times out of 30 with it. In the other two versions named above the installer recognises the code, but I have not used the fix there. On any other version, the installer tells you whether it recognises the code.
 - Ctrl+Shift goes through the same check, but I have not tested it.
 - Not tested together with other programs that change Explorer, such as ExplorerPatcher, StartAllBack or Windhawk.
 - If you press a letter while Alt and Shift are both still down, the language does not change. Windows does that on purpose.
